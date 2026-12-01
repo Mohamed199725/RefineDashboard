@@ -254,6 +254,12 @@ export const CompanyContactsTable = () => {
         <Form
           {...formProps}
           layout="vertical"
+          onFinish={(values) =>
+            formProps.onFinish?.({
+              ...values,
+              companyId: params.id,
+            })
+          }
           initialValues={{
             companyId: params?.id,
             status: "NEW",
