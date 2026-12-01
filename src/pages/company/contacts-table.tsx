@@ -63,33 +63,7 @@ export const CompanyContactsTable = () => {
           },
         ],
       },
-      // specify initial filters
       filters: {
-        /**
-         * similar to initial in sorters
-         * https://refine.dev/docs/ui-integrations/ant-design/hooks/use-table/#filtersinitial
-         */
-        initial: [
-          {
-            field: "jobTitle",
-            value: "",
-            operator: "contains",
-          },
-          {
-            field: "name",
-            value: "",
-            operator: "contains",
-          },
-          {
-            field: "status",
-            value: undefined,
-            operator: "in",
-          },
-        ],
-        /**
-         * permanent filters are the filters that are always applied
-         * https://refine.dev/docs/ui-integrations/ant-design/hooks/use-table/#filterspermanent
-         */
         permanent: [
           {
             field: "company.id",
