@@ -30,15 +30,6 @@ export const CompanyContactsTable = () => {
   // get params from the url
   const params = useParams();
 
-  const { formProps, modalProps, show } = useModalForm({
-    action: "create",
-    resource: "contacts",
-    redirect: false,
-    meta: {
-      gqlMutation: CREATE_CONTACT_MUTATION,
-    },
-  });
-
   const { selectProps, queryResult: usersQuery } = useSelect<GetFieldsFromList<UsersSelectQuery>>({
     resource: "users",
     optionLabel: "name",
@@ -52,7 +43,7 @@ export const CompanyContactsTable = () => {
    * Under the hood it uses useList hook to fetch the data.
    * https://refine.dev/docs/packages/tanstack-table/use-table/#installation
    */
-  const { tableProps } = useTable<GetFieldsFromList<CompanyContactsTableQuery>>(
+  const { tableProps, tableQuery } = useTable<GetFieldsFromList<CompanyContactsTableQuery>>(
     {
       // specify the resource for which the table is to be used
       resource: "contacts",
@@ -117,6 +108,18 @@ export const CompanyContactsTable = () => {
       },
     },
   );
+
+  const { formProps, modalProps, show } = useModalForm({
+    action: "create",
+    resource: "contacts",
+    redirect: false,
+    onMutationSuccess: () => {
+      void tableQuery.refetch();
+    },
+    meta: {
+      gqlMutation: CREATE_CONTACT_MUTATION,
+    },
+  });
 
   return (
     <Card
